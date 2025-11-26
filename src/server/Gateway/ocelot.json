@@ -1,0 +1,55 @@
+{
+  "Routes": [
+	{
+	  "UpstreamPathTemplate": "/AuthService/{everything}",
+	  "UpstreamHttpMethod": [ "Get", "Post", "Patch", "Delete"],
+	  "DownstreamScheme": "http",
+	  "DownstreamHostAndPorts": [
+		{
+		  "Host": "localhost",
+		  "Port": 5001
+		}
+	  ],
+	  "DownstreamPathTemplate": "/{everything}",
+	  "SwaggerKey": "Auth"
+	},
+	{
+	  "UpstreamPathTemplate": "/TodoService/{everything}",
+	  "UpstreamHttpMethod": [ "Get", "Post", "Patch", "Delete" ],
+	  "DownstreamScheme": "http",
+	  "DownstreamHostAndPorts": [
+		{
+		  "Host": "localhost",
+		  "Port": 5002
+		}
+	  ],
+	  "DownstreamPathTemplate": "/{everything}",
+	  "SwaggerKey": "Todo"
+	}
+  ],
+  "GlobalConfiguration": {
+	"BaseUrl": "http://localhost:5000"
+  },
+  "SwaggerEndPoints": [
+	{
+	  "Key": "Auth",
+	  "Config": [
+		{
+		  "Name": "Auth Service",
+		  "Version": "main",
+		  "Url": "http://localhost:5001/swagger/v1/swagger.json"
+		}
+	  ]
+	},
+	{
+	  "Key": "Todo",
+	  "Config": [
+		{
+		  "Name": "Todo Service",
+		  "Version": "main",
+		  "Url": "http://localhost:5002/swagger/v1/swagger.json"
+		}
+	  ]
+	}
+  ]
+}
